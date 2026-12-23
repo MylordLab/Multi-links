@@ -1,0 +1,14 @@
+DATA NODES — FERRAMENTA EXTERNA
+
+Coloque nesta pasta todos os arquivos da sua ferramenta DataNodes.
+O arquivo de entrada deve ter exatamente este nome:
+
+    start.bat
+
+Caminho final esperado:
+
+    Multi-links-GUI\ferramentas\datanodes\start.bat
+
+Quando um link datanodes.to for colado ou o host DataNodes for selecionado,
+o app exibirá o botão grande “ABRIR DATANODES”. Esse botão executará o
+start.bat com esta pasta como diretório de trabalho.

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-links</title>
+<link rel="icon" href="assets/mark.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Ambience: two fixed layers under everything. Kept out of the flow so the
+     card glass has something to blur, and so scrolling never repaints them. -->
+<div class="ambience" aria-hidden="true"></div>
+<div class="ambience-glow" aria-hidden="true"></div>
+
+<!-- Document-level gradients. Defined once here rather than inside either mark,
+     because the boot overlay is removed from the DOM when it finishes and the
+     topbar mark must not lose its paint with it. -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="networkGrad" gradientUnits="userSpaceOnUse" x1="15" y1="10" x2="90" y2="85">
+      <stop offset="0" stop-color="#7dffe9"/>
+      <stop offset="0.46" stop-color="#8fc6ff"/>
+      <stop offset="1" stop-color="#c99cff"/>
+    </linearGradient>
+    <linearGradient id="linkGrad" gradientUnits="userSpaceOnUse" x1="15" y1="20" x2="90" y2="85">
+      <stop offset="0" stop-color="#5ff0dc" stop-opacity=".8"/>
+      <stop offset="0.5" stop-color="#dfe8f6" stop-opacity="1"/>
+      <stop offset="1" stop-color="#b98cf5" stop-opacity=".8"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- Cold open. Removed from the DOM the moment it is over, and by any click or
+     keypress before that: this is a tool people open to get something done, so
+     it must never be a thing they wait through twice. -->
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-mark">
+    <span class="boot-sweep"></span>
+    <!-- Vector, not the PNG: the connections draw themselves before the nodes appear. -->
+    <svg class="mark-svg boot-mark-svg" viewBox="0 0 100 100" aria-hidden="true">
+      <g class="mk-network-links">
+        <path d="M52.5 47.5 40 15" pathLength="100"/>
+        <path d="M52.5 47.5 78 22.5" pathLength="100"/>
+        <path d="M52.5 47.5 17 50" pathLength="100"/>
+        <path d="M52.5 47.5 48.5 83" pathLength="100"/>
+        <path d="M52.5 47.5 86.5 61.5" pathLength="100"/>
+      </g>
+      <g class="mk-network-nodes">
+        <circle cx="52.5" cy="47.5" r="16.5"/>
+        <circle cx="40" cy="15" r="4.5"/>
+        <circle cx="78" cy="22.5" r="6"/>
+        <circle cx="17" cy="50" r="8"/>
+        <circle cx="48.5" cy="83" r="6"/>
+        <circle cx="86.5" cy="61.5" r="4.5"/>
+      </g>
+    </svg>
+  </div>
+  <div class="boot-word"><span>Multi-</span><strong>links</strong></div>
+  <div class="boot-bar"><i></i></div>
+</div>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="mark-svg mark" viewBox="0 0 100 100" aria-hidden="true">
+        <g class="mk-network-links">
+          <path d="M52.5 47.5 40 15" pathLength="100"/>
+          <path d="M52.5 47.5 78 22.5" pathLength="100"/>
+          <path d="M52.5 47.5 17 50" pathLength="100"/>
+          <path d="M52.5 47.5 48.5 83" pathLength="100"/>
+          <path d="M52.5 47.5 86.5 61.5" pathLength="100"/>
+        </g>
+        <g class="mk-network-nodes">
+          <circle cx="52.5" cy="47.5" r="16.5"/>
+          <circle cx="40" cy="15" r="4.5"/>
+          <circle cx="78" cy="22.5" r="6"/>
+          <circle cx="17" cy="50" r="8"/>
+          <circle cx="48.5" cy="83" r="6"/>
+          <circle cx="86.5" cy="61.5" r="4.5"/>
+        </g>
+      </svg>
+      <div class="brand-text">
+        <div class="wordmark"><span>Multi-</span><strong>links</strong></div>
+        <div class="hosts">datanodes.to<i>·</i>fuckingfast.co</div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="lang" id="lang" role="group" aria-label="Language">
+        <button data-lang="en" class="on">EN</button>
+        <button data-lang="it">IT</button>
+      </div>
+      <div class="pill" id="statePill" data-state="idle">
+        <span class="dot"></span><span class="pill-label" id="stateLabel">IDLE</span>
+      </div>
+      <span class="version" id="version">v4.6</span>
+    </div>
+    <div class="topbar-progress"><i id="globalBar"></i></div>
+  </header>
+
+  <main class="stage">
+
+    <!-- ───────────────────────── settings column ───────────────────────── -->
+    <aside class="side">
+      <div class="card side-panel reveal" style="--d:0ms">
+        <div class="side-scroll">
+
+        <section class="sect">
+          <div class="card-head">
+            <h2 data-i18n="link">Links</h2>
+            <span class="count" id="linkCount">0 links</span>
+          </div>
+          <!-- Highlighted overlay: a <pre> painted under a transparent textarea,
+               scroll-synced. Per-host colouring without giving up native
+               editing, selection, undo or IME behaviour. -->
+          <div class="editor" id="editor">
+            <pre class="editor-paint" id="editorPaint" aria-hidden="true"></pre>
+            <textarea id="links" spellcheck="false" autocomplete="off"
+                      data-i18n-ph="links_ph"></textarea>
+          </div>
+          <div class="row gap">
+            <button class="ghost" id="btnLoadTxt">
+              <svg viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10h-8z"/><path d="M9 1.5v3h3"/><path d="M5.5 9h5M5.5 11.5h3.5"/></svg>
+              <span data-i18n="load_txt">Load .txt</span>
+            </button>
+            <button class="ghost" id="btnClear">
+              <svg viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 9h5.8l.6-9"/></svg>
+              <span data-i18n="clear">Clear</span>
+            </button>
+          </div>
+          <div class="mix">
+            <div class="mix-bar">
+              <i class="mix-dn" id="mixDn"></i><i class="mix-ff" id="mixFf"></i><i class="mix-other" id="mixOther"></i>
+            </div>
+            <div class="mix-legend">
+              <span class="lg dn"><i></i>datanodes <b id="cntDn">0</b></span>
+              <span class="lg ff"><i></i>fuckingfast <b id="cntFf">0</b></span>
+              <span class="lg ot"><i></i><span data-i18n="others">others</span> <b id="cntOther">0</b></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="sect">
+          <div class="card-head"><h2 data-i18n="destination">Destination</h2></div>
+          <div class="row">
+            <input class="field" id="outFolder" spellcheck="false" placeholder="D:\downloads">
+            <button class="ghost icon" id="btnFolder" data-i18n-title="pick_folder">
+              <svg viewBox="0 0 16 16"><path d="M1.5 12.5v-9h4l1.4 2h7.6v7z"/></svg>
+            </button>
+          </div>
+          <div class="seg" id="modeSeg">
+            <button data-mode="download" class="on">
+              <svg viewBox="0 0 16 16"><path d="M8 2v7.5M5 7l3 3 3-3M3.5 13.5h9"/></svg>
+              <span data-i18n="mode_download">Download</span>
+            </button>
+            <button data-mode="links">
+              <svg viewBox="0 0 16 16"><path d="M6.5 9.5 9.5 6.5"/><path d="M7 4.5 8.6 3a2.7 2.7 0 0 1 3.8 3.8L11 8.2"/><path d="M9 11.5 7.4 13a2.7 2.7 0 0 1-3.8-3.8L5 7.8"/></svg>
+              <span data-i18n="mode_links">Links only</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="sect">
+          <div class="card-head"><h2><span data-i18n="common">Common</span> <em data-i18n="common_sub">· both methods</em></h2></div>
+
+          <label class="slider" data-accent="teal">
+            <span class="s-label" data-i18n="extractors">Extractors</span>
+            <span class="s-hint" data-i18n="rec16">rec. 16</span>
+            <output id="outWorkers">16</output>
+            <input type="range" id="workers" min="2" max="32" step="1" value="16" data-rec="16">
+            <span class="scope-note" id="extractorScope">datanodes uses up to 8 extractors (Pages 8)</span>
+          </label>
+
+          <label class="slider" data-accent="violet">
+            <span class="s-label" data-i18n="dl_streams">DL streams</span>
+            <span class="s-hint" data-i18n="rec8">rec. 8</span>
+            <output id="outStreams">8</output>
+            <input type="range" id="streams" min="2" max="48" step="1" value="8" data-rec="8">
+          </label>
+
+          <label class="slider" data-accent="amber">
+            <span class="s-label" data-i18n="retries">Retries</span>
+            <span class="s-hint"></span>
+            <output id="outRetries">3</output>
+            <input type="range" id="retries" min="0" max="5" step="1" value="3">
+          </label>
+
+          <p class="note" data-i18n="note_streams">fewer streams = more bandwidth per file; the pipe is still the ceiling</p>
+        </section>
+
+        <section class="sect">
+          <div class="card-head">
+            <h2><i class="dot-teal"></i>datanodes.to</h2>
+            <span class="chip teal" id="dnChip">chrome</span>
+          </div>
+          <p class="note tight" data-i18n="dn_note">Real Chrome + Turnstile: it opens pages, not windows</p>
+
+          <label class="slider" data-accent="teal">
+            <span class="s-label" data-i18n="pages">Pages</span>
+            <span class="s-hint" data-i18n="rec8p">rec. 8</span>
+            <output id="outPages">8</output>
+            <input type="range" id="pages" min="1" max="8" step="1" value="8" data-rec="8">
+          </label>
+
+          <label class="slider" data-accent="teal">
+            <span class="s-label" data-i18n="captcha">Captcha</span>
+            <span class="s-hint" data-i18n="captcha_hint">manual wait</span>
+            <output id="outCaptcha">30s</output>
+            <input type="range" id="captcha" min="30" max="600" step="5" value="30" data-rec="30">
+          </label>
+
+          <div class="row labelled">
+            <span class="in-label">
+              <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.2"/><path d="M8 5.8V2M9.9 9.1l3.3 1.9M6.1 9.1l-3.3 1.9"/></svg>
+              Chrome
+            </span>
+            <input class="field" id="chromePath" spellcheck="false" data-i18n-ph="autodetect">
+            <button class="ghost icon" id="btnChrome" data-i18n-title="pick_chrome">
+              <svg viewBox="0 0 16 16"><path d="M1.5 12.5v-9h4l1.4 2h7.6v7z"/></svg>
+            </button>
+          </div>
+
+          <!-- Off by default: Chrome works off-screen. On, its window opens on the
+               desktop the way it always did, to watch a host's pages. -->
+          <label class="toggle" for="showChrome">
+            <span class="s-label" data-i18n="show_chrome">Show Chrome</span>
+            <span class="s-hint" data-i18n="show_chrome_hint">diagnostics</span>
+            <input type="checkbox" id="showChrome" role="switch">
+            <span class="switch" aria-hidden="true"></span>
+            <span class="scope-note" data-i18n="show_chrome_note">off: Chrome works off-screen · on: watch its pages, tick a captcha by hand</span>
+          </label>
+
+          <div class="row labelled">
+            <span class="in-label">
+              <svg viewBox="0 0 16 16"><circle cx="5" cy="8" r="3"/><path d="M8 8h6.5M11 8v2.6M13.3 8v2.2"/></svg>
+              <span data-i18n="api_key">API key</span>
+            </span>
+            <input class="field" id="apiKey" type="password" spellcheck="false" data-i18n-ph="premium">
+          </div>
+          <p class="note" data-i18n="dn_api_note">premium API key = direct JSON, no browser, no captcha</p>
+        </section>
+
+        <section class="sect sect-last">
+          <div class="card-head">
+            <h2><i class="dot-violet"></i>fuckingfast.co</h2>
+            <span class="chip violet">http</span>
+          </div>
+          <p class="ok-line" id="curlLine" data-i18n="ff_ok">curl_cffi active · hx-redirect, ~0.25s per link</p>
+          <p class="note" data-i18n="ff_note">nothing to tune: it opens no Chrome and has no captcha</p>
+        </section>
+
+        </div>
+
+        <div class="side-foot">
+        <button class="primary" id="btnStart" data-state="idle">
+          <svg class="ico-play" viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z"/></svg>
+          <svg class="ico-stop" viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1.6"/></svg>
+          <span id="startLabel" data-i18n="start">Start</span>
+        </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ────────────────────────── live column ─────────────────────────── -->
+    <section class="main">
+
+      <!-- One hero band instead of four equal boxes. On a tool you watch while
+           it works, the rate is the number being stared at; the other three are
+           reference, so they sit small and to the side. -->
+      <article class="card hero reveal" data-accent="teal" style="--d:80ms">
+        <div class="hero-lead">
+          <div class="hero-label"><i class="dot-teal"></i><span data-i18n="speed">Speed</span></div>
+          <div class="hero-value"><b id="vSpeed">0</b><span id="uSpeed">MB/s</span></div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hstat" data-accent="mint">
+            <span class="hstat-label" data-i18n="completed">Completed</span>
+            <div class="hstat-value"><b id="vDone">0</b><span id="uDone">/0</span></div>
+            <div class="track mini"><i id="barDone"></i></div>
+          </div>
+          <div class="hstat" data-accent="violet">
+            <span class="hstat-label" data-i18n="downloaded">Downloaded</span>
+            <div class="hstat-value"><b id="vBytes">0</b><span>GB</span></div>
+            <div class="hstat-sub" id="subCounts">0 ok · 0 ko · 0 kill</div>
+          </div>
+          <div class="hstat" data-accent="plain">
+            <span class="hstat-label">ETA</span>
+            <div class="hstat-value"><b id="vEta">—</b></div>
+            <div class="hstat-sub" id="subRemaining">0 files remaining</div>
+          </div>
+        </div>
+
+          <!-- The head dot lives outside the SVG on purpose: the plot is drawn
+               with preserveAspectRatio="none" so it can stretch to the card
+               width, and in that space a <circle> renders as a flat ellipse.
+               An HTML dot positioned from the same coordinates stays round. -->
+          <div class="spark-wrap">
+            <svg class="spark" id="spark" viewBox="0 0 100 30" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="var(--teal)" stop-opacity=".24"/>
+                  <stop offset="1" stop-color="var(--teal)" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="sparkStroke" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="var(--blue)"/>
+                  <stop offset="1" stop-color="var(--teal)"/>
+                </linearGradient>
+              </defs>
+              <polygon id="sparkArea" fill="url(#sparkFill)" points=""/>
+              <line class="spark-mean" id="sparkMean" x1="0" x2="100" y1="30" y2="30"/>
+              <polyline id="sparkLine" points=""/>
+            </svg>
+            <i class="spark-head" id="sparkHead" aria-hidden="true"></i>
+          </div>
+        </article>
+
+      <article class="card pipeline reveal" style="--d:300ms">
+        <div class="card-head"><h2 data-i18n="pipeline">Pipeline</h2><span class="phase" id="phase">idle</span></div>
+        <div class="lane">
+          <span class="lane-label" data-i18n="extraction">Extraction</span>
+          <span class="lane-count" id="cntExtract">— / —</span>
+          <div class="track"><i id="barExtract" class="teal"></i></div>
+        </div>
+        <div class="lane">
+          <span class="lane-label" data-i18n="download_lane">Download</span>
+          <span class="lane-count" id="cntDownload">— / —</span>
+          <div class="track"><i id="barDownload" class="violet"></i></div>
+        </div>
+      </article>
+
+      <article class="card feed reveal" style="--d:340ms">
+        <div class="feed-head">
+          <div class="tabs" id="tabs">
+            <button data-tab="files" class="on"><span data-i18n="files_tab">Transfers</span> <b id="fileBadge"></b></button>
+            <button data-tab="log"><span data-i18n="log_tab">Log</span></button>
+            <span class="tab-underline" id="tabLine"></span>
+          </div>
+          <div class="feed-tools" id="feedTools">
+            <div class="filter">
+              <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.3"/><path d="M10.2 10.2 14 14"/></svg>
+              <input id="filter" spellcheck="false" autocomplete="off" data-i18n-ph="filter_ph">
+            </div>
+            <div class="fchips" id="fchips">
+              <button data-fstate="all" class="on" data-i18n="f_all">All</button>
+              <button data-fstate="active" data-i18n="f_active">Active</button>
+              <button data-fstate="ok" data-i18n="f_ok">Saved</button>
+              <button data-fstate="fail" data-i18n="f_fail">Failed</button>
+            </div>
+            <button class="ghost" id="btnWipe">
+              <svg viewBox="0 0 16 16"><path d="M12.5 2.5 7 8"/><path d="M3 13.5h5"/><path d="M7 8 3 13.5M7 8l1 5.5"/></svg>
+              <span data-i18n="wipe">Clear</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="feed-body">
+          <div class="files" id="files"></div>
+
+          <div class="empty" id="empty">
+            <svg class="mark-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <g class="mk-network-links">
+                <path d="M52.5 47.5 40 15" pathLength="100"/>
+                <path d="M52.5 47.5 78 22.5" pathLength="100"/>
+                <path d="M52.5 47.5 17 50" pathLength="100"/>
+                <path d="M52.5 47.5 48.5 83" pathLength="100"/>
+                <path d="M52.5 47.5 86.5 61.5" pathLength="100"/>
+              </g>
+              <g class="mk-network-nodes">
+                <circle cx="52.5" cy="47.5" r="16.5"/>
+                <circle cx="40" cy="15" r="4.5"/>
+                <circle cx="78" cy="22.5" r="6"/>
+                <circle cx="17" cy="50" r="8"/>
+                <circle cx="48.5" cy="83" r="6"/>
+                <circle cx="86.5" cy="61.5" r="4.5"/>
+              </g>
+            </svg>
+            <p data-i18n="empty_title">nothing queued</p>
+            <small data-i18n="empty_sub">paste the links, pick a folder, hit Start</small>
+          </div>
+
+          <pre class="log" id="log" hidden></pre>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span class="stack">python<i>·</i>playwright<i>·</i>aiohttp<i>·</i>curl_cffi</span>
+    <span class="badges">
+      <span class="chip warn" id="tmpChip" hidden>0 .tmp</span>
+      <span class="chip" id="proxyChip">no proxy</span>
+      <span class="chip demo" id="demoChip" hidden>demo</span>
+    </span>
+  </footer>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<!-- Drop target. Covers the window only while something is being dragged over
+     it, so it never sits in front of the controls the rest of the time. -->
+<div class="dropzone" id="dropzone" hidden aria-hidden="true">
+  <div class="dropzone-inner">
+    <svg viewBox="0 0 24 24"><path d="M12 3v11M7.5 9.5 12 14l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg>
+    <p data-i18n="drop_title">drop links or a .txt</p>
+    <small data-i18n="drop_sub">they are appended to the list</small>
+  </div>
+</div>
+
+<div class="modal" id="summary" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sumTitle">
+    <div class="card-head">
+      <h2 id="sumTitle" data-i18n="sum_title">Batch finished</h2>
+      <button class="ghost icon" id="btnSumClose" aria-label="Close">
+        <svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+    </div>
+    <div class="sum-grid">
+      <div><span data-i18n="sum_saved">Saved</span><b id="sumOk">0</b></div>
+      <div><span data-i18n="sum_failed">Failed</span><b id="sumFail">0</b></div>
+      <div><span data-i18n="sum_bytes">Downloaded</span><b id="sumBytes">0</b></div>
+      <div><span data-i18n="sum_elapsed">Elapsed</span><b id="sumElapsed">—</b></div>
+    </div>
+    <div class="row gap sum-actions">
+      <button class="ghost" id="btnCopyFailed" hidden>
+        <svg viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-3h-8v8h3"/></svg>
+        <span data-i18n="sum_copy_failed">Copy failed links</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="help" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="card-head">
+      <h2 id="helpTitle" data-i18n="help_title">Shortcuts</h2>
+      <button class="ghost icon" id="btnHelpClose" aria-label="Close">
+        <svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+    </div>
+    <dl class="keys">
+      <dt><kbd>Ctrl</kbd><kbd>Enter</kbd></dt><dd data-i18n="k_start">Start, or stop a running batch</dd>
+      <dt><kbd>Ctrl</kbd><kbd>O</kbd></dt><dd data-i18n="k_open">Load a .txt of links</dd>
+      <dt><kbd>/</kbd></dt><dd data-i18n="k_filter">Filter the transfer list</dd>
+      <dt><kbd>?</kbd></dt><dd data-i18n="k_help">This panel</dd>
+      <dt><kbd>Esc</kbd></dt><dd data-i18n="k_esc">Close, or clear the filter</dd>
+    </dl>
+  </div>
+</div>
+
+<template id="rowTpl">
+  <div class="frow">
+    <i class="stripe"></i>
+    <svg class="ring" viewBox="0 0 32 32">
+      <circle class="ring-bg" cx="16" cy="16" r="13"/>
+      <circle class="ring-fg" cx="16" cy="16" r="13" pathLength="100"/>
+      <path class="ring-tick" d="M11 16.4l3.2 3.2L21 12.6"/>
+      <path class="ring-cross" d="M12 12l8 8M20 12l-8 8"/>
+    </svg>
+    <div class="frow-text">
+      <span class="fname"></span>
+      <span class="fstate"><i></i><em></em><u></u><b class="fhost"></b></span>
+    </div>
+    <span class="fspeed"></span>
+    <button class="frow-copy" data-i18n-title="copy_link" tabindex="-1">
+      <svg viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-3h-8v8h3"/></svg>
+    </button>
+    <div class="foot"><i></i></div>
+  </div>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>

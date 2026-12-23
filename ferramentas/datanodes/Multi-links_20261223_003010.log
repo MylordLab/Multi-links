@@ -1,0 +1,66 @@
+========================================================================
+Multi-links v4.6  —  PERFORMANCE LOG
+========================================================================
+Session  : 2026-12-23 00:30:10
+Duration : 0m 19s  (19.0s)
+
+── CONFIG ──────────────────────────────────────────────────────────
+  browsers                     16
+  dl_streams                   8
+  retries                      3
+  stall_min_mbs                0.5
+  stall_grace_s                90
+  stall_max_kill               1
+  stall_safe_pct               0.8
+  stall_win_guard_MB           30
+  recv_chunk_MB                4
+  write_buf_MB                 16
+  socket_buf_KB                512
+  mode                         links
+  total_links                  1
+
+── SUMMARY ─────────────────────────────────────────────────────────
+  Total links    : 1
+  Completed OK   : 1
+  Failed         : 0
+  Stall kills    : 0
+  Total data     : 0.00 GB
+  Session speed  : 0.0 MB/s
+  Slow (>2x median): 0
+
+── STALL EVENTS ────────────────────────────────────────────────────
+  None.
+
+── PER-FILE TIMING ─────────────────────────────────────────────────
+  #    Filename                                         Wkr Kll  QWait   Extr      DL      Speed Status
+  ---- ------------------------------------------------ --- --- ------ ------ ------- ---------- --------
+  1    Battlefield_Hardline_--_fitgirl-repacks.site_--_   0   0    0.0   18.8     0.0          — ok
+
+── LAST 10 FILES ───────────────────────────────────────────────────
+  Battlefield_Hardline_--_fitgirl-repacks.site_--_.par  DL=0.0s  —
+
+── CONCURRENCY ─────────────────────────────────────────────────────
+     Time  Browsers  Downloads  Queue     OK   Fail
+     0.0s         0          0      1      0      0
+     1.9s         1          0      0      0      0
+     2.9s         1          0      0      0      0
+     3.9s         1          0      0      0      0
+     4.9s         1          0      0      0      0
+     5.9s         1          0      0      0      0
+     7.0s         1          0      0      0      0
+     8.0s         1          0      0      0      0
+     9.0s         1          0      0      0      0
+    10.0s         1          0      0      0      0
+    11.0s         1          0      0      0      0
+    12.0s         1          0      0      0      0
+    13.0s         1          0      0      0      0
+    14.0s         1          0      0      0      0
+    15.0s         1          0      0      0      0
+    16.0s         1          0      0      0      0
+    17.0s         1          0      0      0      0
+    18.0s         1          0      0      0      0
+    19.0s         1          0      0      1      0
+
+── ERRORS ──────────────────────────────────────────────────────────
+  None.
+========================================================================

@@ -1,0 +1,370 @@
+{
+  "session": {
+    "version": "v4.6",
+    "start": "2026-12-23T00:31:04.123833",
+    "duration_s": 40.34,
+    "config": {
+      "browsers": 16,
+      "dl_streams": 8,
+      "retries": 3,
+      "stall_min_mbs": 0.5,
+      "stall_grace_s": 90,
+      "stall_max_kill": 1,
+      "stall_safe_pct": 0.8,
+      "stall_win_guard_MB": 30,
+      "recv_chunk_MB": 4,
+      "write_buf_MB": 16,
+      "socket_buf_KB": 512,
+      "mode": "download",
+      "total_links": 1
+    },
+    "total": 1,
+    "ok": 0,
+    "fail": 0,
+    "stall_kills": 0,
+    "median_dl_s": 0.0
+  },
+  "files": [
+    {
+      "url": "https://datanodes.to/xtb7tpeh09cs/Battlefield_Hardline_--_fitgirl-repacks.site_--_.part07.rar",
+      "filename": "Battlefield_Hardline_--_fitgirl-repacks.site_--_.part07.rar",
+      "worker_id": 0,
+      "stall_kills": 0,
+      "queued_at": 42797.607,
+      "extract_s": 18.308,
+      "dl_start": 42815.915,
+      "dl_s": 21.18,
+      "file_bytes": 2097152000,
+      "status": "stopped",
+      "error": "",
+      "avg_mbs": 0.0,
+      "queue_wait_s": 0.0,
+      "done_bytes": 1324121800,
+      "live_mbs": 13.206,
+      "notes": []
+    }
+  ],
+  "stall_events": [],
+  "concurrency": [
+    {
+      "ts": 0.0,
+      "browsers": 0,
+      "downloads": 0,
+      "queue": 1,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 1.9,
+      "browsers": 1,
+      "downloads": 0,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 2.9,
+      "browsers": 1,
+      "downloads": 0,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 3.9,
+      "browsers": 1,
+      "downloads": 0,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 4.9,
+      "browsers": 1,
+      "downloads": 0,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 5.9,
+      "browsers": 1,
+      "downloads": 0,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 6.9,
+      "browsers": 1,
+      "downloads": 0,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 7.9,
+      "browsers": 1,
+      "downloads": 0,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 8.9,
+      "browsers": 1,
+      "downloads": 0,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 9.9,
+      "browsers": 1,
+      "downloads": 0,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 10.9,
+      "browsers": 1,
+      "downloads": 0,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 11.9,
+      "browsers": 1,
+      "downloads": 0,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 12.9,
+      "browsers": 1,
+      "downloads": 0,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 13.9,
+      "browsers": 1,
+      "downloads": 0,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 14.9,
+      "browsers": 1,
+      "downloads": 0,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 15.9,
+      "browsers": 1,
+      "downloads": 0,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 16.9,
+      "browsers": 1,
+      "downloads": 0,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 17.9,
+      "browsers": 1,
+      "downloads": 0,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 18.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 19.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 20.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 21.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 22.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 23.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 24.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 25.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 26.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 27.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 28.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 29.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 30.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 31.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 32.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 33.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 34.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 35.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 36.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 37.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 38.9,
+      "browsers": 1,
+      "downloads": 1,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    },
+    {
+      "ts": 40.0,
+      "browsers": 1,
+      "downloads": 0,
+      "queue": 0,
+      "ok": 0,
+      "fail": 0
+    }
+  ]
+}

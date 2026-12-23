@@ -1,0 +1,14 @@
+{
+  "out_folder": "C:\\Users\\Usuario\\Downloads\\datanodes",
+  "mode": "download",
+  "workers": 16,
+  "dl_streams": 8,
+  "retries": 3,
+  "dn_pages": 8,
+  "dn_captcha": 30,
+  "dn_chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "dn_apikey": "",
+  "dn_show_chrome": false,
+  "links_text": "https://datanodes.to/xtb7tpeh09cs/Battlefield_Hardline_--_fitgirl-repacks.site_--_.part07.rar",
+  "lang": "en"
+}
