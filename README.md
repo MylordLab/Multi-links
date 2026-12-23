@@ -8,7 +8,6 @@ Sistema web público para converter links de diversos hosts em links diretos par
 
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Tkinter](https://img.shields.io/badge/GUI-Tkinter-FFCA28?style=for-the-badge&logo=python&logoColor=black)](https://docs.python.org/3/library/tkinter.html)
-[![Zero Pip](https://img.shields.io/badge/Dependências-Zero%20Pip-00C853?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
 [![Windows](https://img.shields.io/badge/Plataforma-Windows-0078D4?style=for-the-badge&logo=windows11&logoColor=white)](https://www.microsoft.com/windows/)
 [![GUI + CLI](https://img.shields.io/badge/Interface-GUI%20%2B%20CLI-263238?style=for-the-badge&logo=windowsterminal&logoColor=white)](#como-baixar-e-rodar-no-seu-pc)
 
