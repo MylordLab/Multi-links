@@ -18,6 +18,7 @@ O **Multi-links** é uma ferramenta simples para quem precisa transformar links 
 > ⚠️ Este projeto **não é um serviço de host premium** e **não hospeda arquivos**. Ele apenas processa links fornecidos pelo usuário.
 
 <div align="left">
+  
 ## Principais recursos
 - Conversão de links por host (1 link por linha)
 - Interface web simples e direta
