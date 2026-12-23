@@ -1,0 +1,20 @@
+{
+  "timeout_seconds": 30,
+  "max_workers": 3,
+  "retries": 1,
+  "delay_ms": 200,
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36",
+  "proxy_url": "",
+  "fetch_metadata": true,
+  "expand_folders": true,
+  "recursive_folders": false,
+  "max_folder_files": 200,
+  "output_format": "direct_only",
+  "include_errors_in_text": false,
+  "save_history": true,
+  "max_history_items": 1000,
+  "last_host": "megaup",
+  "gofile_account_token": "",
+  "show_gofile_tutorial": true,
+  "datanodes_api_key": ""
+}
