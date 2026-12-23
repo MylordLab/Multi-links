@@ -2,7 +2,7 @@
 
 # 🌐 Multi-links
 
-### **V1.0**
+### **V2.0**
 
 Sistema web público para converter links de diversos hosts em links diretos para download.
 
